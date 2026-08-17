@@ -1,0 +1,277 @@
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(99, 102, 241, 0.08),
+      transparent 40%
+    ),
+    #0b0d13;
+
+  color: #ffffff;
+}
+
+
+/* ---------- Container ---------- */
+
+.loading-container {
+  width: min(430px, 88vw);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ---------- Logo ---------- */
+
+.loading-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.loading-logo-dot {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #7c5cff;
+
+  box-shadow:
+    0 0 15px rgba(124, 92, 255, 0.8);
+}
+
+
+/* ---------- Title ---------- */
+
+.loading-title {
+  margin-top: 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  text-align: center;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  color: #9da4b5;
+}
+
+
+/* ---------- Circuit ---------- */
+
+.circuit-loader {
+  position: relative;
+
+  width: 360px;
+  height: 80px;
+
+  margin: 38px 0 25px;
+
+  border-bottom: 1px solid rgba(124, 92, 255, 0.25);
+}
+
+
+.circuit-node {
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #7c5cff;
+
+  box-shadow:
+    0 0 12px rgba(124, 92, 255, 0.8);
+}
+
+
+.node-1 {
+  left: 0;
+  bottom: 20px;
+}
+
+.node-2 {
+  left: 110px;
+  bottom: 20px;
+}
+
+.node-3 {
+  left: 230px;
+  bottom: 20px;
+}
+
+.node-4 {
+  right: 0;
+  bottom: 20px;
+}
+
+
+.circuit-line {
+  position: absolute;
+
+  height: 1px;
+
+  background: rgba(124, 92, 255, 0.4);
+}
+
+
+.line-1 {
+  left: 5px;
+  bottom: 23px;
+  width: 105px;
+}
+
+.line-2 {
+  left: 115px;
+  bottom: 23px;
+  width: 110px;
+}
+
+.line-3 {
+  left: 235px;
+  bottom: 23px;
+  width: 120px;
+}
+
+
+/* ---------- Moving Signal ---------- */
+
+.signal {
+  position: absolute;
+
+  left: 0;
+  bottom: 21px;
+
+  width: 35px;
+  height: 3px;
+
+  border-radius: 10px;
+
+  background: #a78bfa;
+
+  box-shadow:
+    0 0 15px rgba(167, 139, 250, 0.9);
+}
+
+
+/* ---------- Message ---------- */
+
+.loading-message {
+  min-height: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  align-self: flex-start;
+
+  margin-bottom: 18px;
+
+  font-family: monospace;
+
+  font-size: 13px;
+
+  color: #aeb5c2;
+}
+
+.terminal-symbol {
+  color: #8b5cf6;
+
+  font-weight: bold;
+}
+
+
+/* ---------- Progress ---------- */
+
+.loading-progress {
+  width: 100%;
+}
+
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  color: #737b8c;
+}
+
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #242936;
+}
+
+
+.progress-bar {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6d5dfc,
+      #a78bfa
+    );
+
+  box-shadow:
+    0 0 15px rgba(124, 92, 255, 0.55);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .loading-container {
+    width: 84vw;
+  }
+
+  .loading-logo {
+    font-size: 30px;
+  }
+
+  .circuit-loader {
+    width: 100%;
+    max-width: 330px;
+  }
+
+}
