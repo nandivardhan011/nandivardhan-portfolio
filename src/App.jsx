@@ -89,14 +89,20 @@ const gallery = [
 ];
 
 function SectionHeading({ eyebrow, title, text }) {
-  return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>;
+  return <motion.div className="section-heading" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</motion.div>;
 }
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [activeImage, setActiveImage] = useState(null);
   const [activeCertificate, setActiveCertificate] = useState(0);
+
+  useEffect(() => {
+    const loadingTimer = window.setTimeout(() => setIsLoading(false), 1450);
+    return () => window.clearTimeout(loadingTimer);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -113,6 +119,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <AnimatePresence>{isLoading && <motion.div className="portfolio-loader" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.55, ease: "easeInOut" } }}><div className="loader-inner"><span className="loader-monogram">N<span>.</span></span><p>BOOTING PORTFOLIO<span className="loader-dots">...</span></p><div className="loader-track"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25, ease: "easeInOut" }} /></div><small>HARDWARE · FIRMWARE · IDEAS</small></div></motion.div>}</AnimatePresence>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Nandivardhan Reddy home"><span className="brand-mark">N<span>.</span></span><span className="brand-name">NANDIVARDHAN <small>REDDY</small></span></a>
         <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
@@ -142,7 +149,8 @@ function App() {
           <div className="hero-meta"><span>BASED IN INDIA</span><span>ECE · EMBEDDED SYSTEMS & IoT</span><span>GRADUATING 2027</span></div>
         </section>
 
-        <section className="intro-strip"><div className="section-wrap intro-grid"><div><span className="eyebrow">ENGINEERING APPROACH</span><h2>From the first circuit<br />to the working prototype.</h2></div><p>I enjoy working across the hardware–software boundary: understanding a system, selecting components, writing firmware, integrating sensors and making the result observable and testable.</p><div className="intro-stat"><strong>08.45</strong><span>CGPA</span></div></div></section>
+        <section className="intro-strip"><div className="section-wrap intro-grid"><div><span className="eyebrow">HOW I APPROACH ENGINEERING</span><h2>Curiosity on the bench.<br />Clarity in the system.</h2></div><p>I enjoy working across the hardware–software boundary: understanding a system, selecting components, writing firmware, integrating sensors and making the result observable and testable.</p><div className="intro-stat"><strong>08.45</strong><span>CGPA</span></div></div></section>
+        <div className="discipline-ribbon" aria-label="Engineering disciplines"><div className="ribbon-track"><span>EMBEDDED SYSTEMS</span><i>✳</i><span>FIRMWARE DEVELOPMENT</span><i>✳</i><span>ROBOTICS</span><i>✳</i><span>IoT & CONNECTED DEVICES</span><i>✳</i><span>PCB PROTOTYPING</span><i>✳</i><span>EMBEDDED SYSTEMS</span><i>✳</i><span>FIRMWARE DEVELOPMENT</span><i>✳</i><span>ROBOTICS</span><i>✳</i><span>IoT & CONNECTED DEVICES</span><i>✳</i><span>PCB PROTOTYPING</span><i>✳</i></div></div>
 
         <section className="content-section section-wrap" id="about">
           <SectionHeading eyebrow="01 / ABOUT" title="A little about my work" text="An engineer-in-training focused on practical embedded development." />
