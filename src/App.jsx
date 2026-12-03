@@ -9,7 +9,7 @@ const projects = [
     summary: "A low-cost mobile inspection platform for hazardous, industrial and disaster environments.",
     details: "The capstone concept combines an ESP32 mobility controller, environmental sensing, inertial measurements, servo-mounted ultrasonic scanning and an ESP32-CAM for experimental human/object detection. Sensor readings and camera observations are presented through a wireless dashboard.",
     stack: ["ESP32", "ESP32-CAM", "Ultrasonic", "IMU", "MQ-2", "IoT Dashboard"],
-    image: "/gallery-hardware-earthquack-prototype.jpg", link: "https://github.com/nandivardhan011"
+    image: null, visualLabel: "CAPSTONE SYSTEM DESIGN", link: "https://github.com/nandivardhan011"
   },
   {
     number: "02", name: "Vehicle-to-Vehicle Communication System",
@@ -41,7 +41,7 @@ const projects = [
     summary: "A Wi-Fi-enabled mobile monitoring concept with camera streaming.",
     details: "A compact ESP32-CAM platform for remote visual monitoring over Wi-Fi.",
     stack: ["ESP32-CAM", "Wi-Fi", "Robotics"],
-    image: "/gallery-v2v-demo.jpg", link: "https://github.com/nandivardhan011"
+    image: null, visualLabel: "ROBOTICS PLATFORM", link: "https://github.com/nandivardhan011"
   },
   {
     number: "06", name: "Automatic Pet Feeder System",
@@ -57,7 +57,7 @@ const projects = [
     summary: "A scanning ultrasonic setup that visualizes detected obstacles.",
     details: "A servo-mounted ultrasonic sensor scans the surrounding area and provides distance information for a radar-style obstacle visualization.",
     stack: ["Arduino", "Ultrasonic", "Servo", "Embedded C"],
-    image: "/gallery-hardware-earthquack-prototype.jpg", link: "https://github.com/nandivardhan011/Ultrasonic-Radar-System-Using-Arduino"
+    image: null, visualLabel: "SENSOR SCANNING", link: "https://github.com/nandivardhan011/Ultrasonic-Radar-System-Using-Arduino"
   }
 ];
 
@@ -160,7 +160,7 @@ function App() {
 
         <section className="content-section section-wrap" id="projects">
           <SectionHeading eyebrow="03 / SELECTED WORK" title="Projects built by doing" text="Prototypes and engineering explorations across embedded systems, IoT and robotics." />
-          <div className="projects-grid">{projects.map((project, index) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (index % 3) * .07 }}><button className="project-image" type="button" onClick={() => setActiveProject(project)} aria-label={`View ${project.name} details`}><img src={project.image} alt="" loading="lazy" /><span className="image-open">VIEW DETAILS ↗</span></button><div className="project-body"><div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div><h3>{project.name}</h3><p>{project.summary}</p><div className="project-footer"><div className="project-tags">{project.stack.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="text-link" onClick={() => setActiveProject(project)}>Details ↗</button></div></div></motion.article>)}</div>
+          <div className="projects-grid">{projects.map((project, index) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (index % 3) * .07 }}><button className="project-image" type="button" onClick={() => setActiveProject(project)} aria-label={`View ${project.name} details`}>{project.image ? <img src={project.image} alt="" loading="lazy" /> : <div className="project-concept"><span>ENGINEERING NOTE</span><strong>{project.visualLabel}</strong><i>EMBEDDED · SENSING · CONTROL</i></div>}<span className="image-open">VIEW DETAILS ↗</span></button><div className="project-body"><div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div><h3>{project.name}</h3><p>{project.summary}</p><div className="project-footer"><div className="project-tags">{project.stack.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="text-link" onClick={() => setActiveProject(project)}>Details ↗</button></div></div></motion.article>)}</div>
         </section>
 
         <section className="content-section journey-section" id="journey">
@@ -170,7 +170,7 @@ function App() {
               <article className="timeline-item"><span className="timeline-date">2026</span><div><h3>QNX-eHACK · National-level participation</h3><p>Participated in the QNX training and hackathon track, developing an emergency-braking system concept using QNX and Raspberry Pi.</p></div></article>
               <article className="timeline-item"><span className="timeline-date">2026</span><div><h3>MITRE eCTF 2026</h3><p>Participation in an embedded security competition.</p></div></article>
               <article className="timeline-item"><span className="timeline-date">2025</span><div><h3>SDG Innovation Challenge · TechnoSummit</h3><p>Presented an AI-enabled battery swapping hub concept at TechnoSummit 2025, Sathyabama Institute of Science and Technology.</p></div></article>
-              <article className="timeline-item"><span className="timeline-date">2024 — 2027</span><div><h3>Diploma · Electronics & Communication Engineering</h3><p>Kuppam Engineering College · 2021–2024</p></div></article>
+              <article className="timeline-item"><span className="timeline-date">2021 — 2024</span><div><h3>Diploma · Electronics & Communication Engineering</h3><p>Kuppam Engineering College · 2021–2024</p></div></article>
             </div>
           </div>
         </section>
@@ -185,7 +185,7 @@ function App() {
           <div className="gallery-grid">{gallery.map((item, index) => <button type="button" className="gallery-item" key={item.image} onClick={() => setActiveImage(item)}><img src={item.image} alt={item.title} loading="lazy" /><span><strong>{item.title}</strong><small>{item.caption}</small></span></button>)}</div>
         </section>
 
-        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">07 / GET IN TOUCH</span><h2>Let’s build something<br /><span>that works in the real world.</span></h2><p>Interested in embedded software, firmware, IoT or robotics opportunities? I’d be glad to connect.</p></div><div className="contact-actions"><a className="button button-primary" href="mailto:nandivardhanreddy@gmail.com">Email me ↗</a><a className="contact-line" href="https://github.com/nandivardhan011" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a className="contact-line" href="https://www.linkedin.com/in/b-nandivardhan-reddy/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></div></div></section>
+        <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">07 / GET IN TOUCH</span><h2>Let’s build something<br /><span>that works in the real world.</span></h2><p>Interested in embedded software, firmware, IoT or robotics opportunities? I’d be glad to connect.</p></div><div className="contact-actions"><a className="button button-primary" href="mailto:nandivardhanreddy011@gmail.com">Email me ↗</a><a className="contact-line" href="tel:+919581829772">Phone <span>↗</span></a><a className="contact-line" href="mailto:nandivardhanreddy011@gmail.com">Email <span>↗</span></a><a className="contact-line" href="https://github.com/nandivardhan011" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a className="contact-line" href="https://www.linkedin.com/in/b-nandivardhan-reddy/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></div></div></section>
       </main>
 
       <footer className="site-footer"><div className="section-wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">N<span>.</span></span><span className="brand-name">NANDIVARDHAN <small>REDDY</small></span></a><span>Designed with curiosity. Built with engineering.</span><span>© {new Date().getFullYear()} B. Nandivardhan Reddy</span></div></footer>
