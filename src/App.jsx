@@ -2,19 +2,28 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import "./App.css";
 
+const featuredProject = {
+  number: "FEATURED", name: "Multi-Sensor Autonomous Inspection Rover",
+  type: "Capstone · Robotics · Embedded Systems",
+  summary: "A multi-sensor mobile inspection platform concept for hazardous, industrial and disaster environments.",
+  details: "The capstone work explores an ESP32-based mobile platform integrating environmental sensing, inertial measurements, servo-mounted ultrasonic scanning and an ESP32-CAM for experimental visual detection. The intended dashboard brings sensor observations together. Features are presented as a developing project concept rather than a completed autonomous system.",
+  stack: ["ESP32", "ESP32-CAM", "Ultrasonic", "IMU", "MQ-2", "IoT Dashboard"],
+  image: null, visualLabel: "AUTONOMOUS INSPECTION", link: "https://github.com/nandivardhan011"
+};
+
 const projects = [
   {
-    number: "01", name: "Multi-Sensor Autonomous Inspection Rover",
-    type: "Capstone · Robotics · Embedded AI",
-    summary: "A low-cost mobile inspection platform for hazardous, industrial and disaster environments.",
-    details: "The capstone concept combines an ESP32 mobility controller, environmental sensing, inertial measurements, servo-mounted ultrasonic scanning and an ESP32-CAM for experimental human/object detection. Sensor readings and camera observations are presented through a wireless dashboard.",
-    stack: ["ESP32", "ESP32-CAM", "Ultrasonic", "IMU", "MQ-2", "IoT Dashboard"],
-    image: null, visualLabel: "CAPSTONE SYSTEM DESIGN", link: "https://github.com/nandivardhan011"
+    number: "01", name: "QNX-Based Emergency Braking System",
+    type: "QNX · Raspberry Pi · Safety systems",
+    summary: "An emergency-braking system concept developed in the QNX-eHACK track.",
+    details: "The project explored a safety-controller architecture using QNX and Raspberry Pi, with separate braking-control and time-to-collision processing components. The portfolio describes the hackathon prototype work without claiming production-grade autonomous braking.",
+    stack: ["QNX SDP 8.0", "Raspberry Pi 4", "C", "Safety controller"],
+    image: null, visualLabel: "QNX SAFETY CONTROLLER", link: "https://github.com/nandivardhan011"
   },
   {
     number: "02", name: "Vehicle-to-Vehicle Communication System",
     type: "Wireless communication · ESP32",
-    summary: "An ESP32-based prototype for exchanging vehicle safety information and generating proximity alerts.",
+    summary: "An ESP32 prototype for exchanging vehicle safety information and generating proximity alerts.",
     details: "The system uses ESP-NOW communication between two ESP32-based vehicle nodes. Distance sensing and local indicators support a prototype for collision warnings and emergency alerts.",
     stack: ["ESP32", "ESP-NOW", "Ultrasonic", "OLED", "Embedded C"],
     image: "/gallery-v2v-cars.jpg", link: "https://github.com/nandivardhan011/V2V-Communication-System"
@@ -22,42 +31,18 @@ const projects = [
   {
     number: "03", name: "AI-Enabled Smart Battery Swapping Hub",
     type: "Embedded IoT · EV systems",
-    summary: "A battery swapping prototype with user authentication, electrical monitoring and cloud-connected records.",
-    details: "The project explores RFID-based access, INA219 voltage/current monitoring, ESP32 control and Firebase synchronization. TinyML-based battery health prediction was part of the earlier project design.",
+    summary: "A battery swapping prototype exploring user authentication, electrical monitoring and cloud-connected records.",
+    details: "The project explores RFID-based access, INA219 voltage/current monitoring, ESP32 control and Firebase synchronization. TinyML-based battery health prediction was part of the earlier design; it should not be interpreted as a fully deployed prediction feature.",
     stack: ["ESP32", "STM32", "RFID", "INA219", "Firebase", "TinyML"],
     image: "/gallery-battery-hub.jpg", link: "https://github.com/nandivardhan011/AI-Enabled-Battery-Swapping-Hub-Using-ESP32"
   },
   {
-    number: "04", name: "Earthquake Monitoring System",
-    type: "Embedded monitoring",
-    summary: "A sensor-based prototype for detecting unusual vibration and displaying local alert information.",
-    details: "The prototype uses an MPU6050 motion sensor and an OLED display to observe motion and present monitoring information.",
+    number: "04", name: "IoT-Based Earthquake Monitoring System",
+    type: "Embedded monitoring · IoT",
+    summary: "A sensor-based prototype for observing unusual vibration and displaying local monitoring information.",
+    details: "The prototype uses an MPU6050 motion sensor with an ESP32 and OLED display to observe motion and present monitoring information.",
     stack: ["ESP32", "MPU6050", "OLED", "Embedded C"],
     image: "/gallery-hardware-earthquack-prototype.jpg", link: "https://github.com/nandivardhan011/Earthquake-Detection-System-using-ESP32"
-  },
-  {
-    number: "05", name: "ESP32-CAM Surveillance Robot",
-    type: "Robotics · Wireless video",
-    summary: "A Wi-Fi-enabled mobile monitoring concept with camera streaming.",
-    details: "A compact ESP32-CAM platform for remote visual monitoring over Wi-Fi.",
-    stack: ["ESP32-CAM", "Wi-Fi", "Robotics"],
-    image: null, visualLabel: "ROBOTICS PLATFORM", link: "https://github.com/nandivardhan011"
-  },
-  {
-    number: "06", name: "Automatic Pet Feeder System",
-    type: "IoT automation",
-    summary: "A scheduled feeding prototype with ESP8266 connectivity.",
-    details: "An IoT-based automatic pet feeder designed around a scheduled feeding mechanism and ESP8266 connectivity.",
-    stack: ["ESP8266", "IoT", "Automation", "Embedded C"],
-    image: "/gallery-pet-feeder.jpg", link: "https://github.com/nandivardhan011"
-  },
-  {
-    number: "07", name: "Ultrasonic Radar-Based Obstacle Detection",
-    type: "Embedded · Robotics",
-    summary: "A scanning ultrasonic setup that visualizes detected obstacles.",
-    details: "A servo-mounted ultrasonic sensor scans the surrounding area and provides distance information for a radar-style obstacle visualization.",
-    stack: ["Arduino", "Ultrasonic", "Servo", "Embedded C"],
-    image: null, visualLabel: "SENSOR SCANNING", link: "https://github.com/nandivardhan011/Ultrasonic-Radar-System-Using-Arduino"
   }
 ];
 
@@ -100,7 +85,7 @@ function App() {
   const [activeCertificate, setActiveCertificate] = useState(0);
 
   useEffect(() => {
-    const loadingTimer = window.setTimeout(() => setIsLoading(false), 1450);
+    const loadingTimer = window.setTimeout(() => setIsLoading(false), 650);
     return () => window.clearTimeout(loadingTimer);
   }, []);
 
@@ -124,7 +109,7 @@ function App() {
         <a className="brand" href="#home" aria-label="Nandivardhan Reddy home"><span className="brand-mark">N<span>.</span></span><span className="brand-name">NANDIVARDHAN <small>REDDY</small></span></a>
         <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          {[["About","about"],["Skills","skills"],["Projects","projects"],["Journey","journey"],["Credentials","credentials"],["Contact","contact"]].map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
+          {[["Home","home"],["About","about"],["Skills","skills"],["Projects","projects"],["Journey","journey"],["Contact","contact"]].map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
         </nav>
         <a className="header-resume" href="/resume.pdf" target="_blank" rel="noreferrer">Resume <span>↗</span></a>
       </header>
@@ -166,9 +151,14 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section section-wrap" id="projects">
-          <SectionHeading eyebrow="03 / SELECTED WORK" title="Projects built by doing" text="Prototypes and engineering explorations across embedded systems, IoT and robotics." />
-          <div className="projects-grid">{projects.map((project, index) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (index % 3) * .07 }}><button className="project-image" type="button" onClick={() => setActiveProject(project)} aria-label={`View ${project.name} details`}>{project.image ? <img src={project.image} alt="" loading="lazy" /> : <div className="project-concept"><span>ENGINEERING NOTE</span><strong>{project.visualLabel}</strong><i>EMBEDDED · SENSING · CONTROL</i></div>}<span className="image-open">VIEW DETAILS ↗</span></button><div className="project-body"><div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div><h3>{project.name}</h3><p>{project.summary}</p><div className="project-footer"><div className="project-tags">{project.stack.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="text-link" onClick={() => setActiveProject(project)}>Details ↗</button></div></div></motion.article>)}</div>
+        <section className="content-section section-wrap projects-section" id="projects">
+          <SectionHeading eyebrow="03 / SELECTED WORK" title="Projects built by doing" text="A featured capstone project and four selected engineering projects." />
+          <motion.article className="featured-project" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: .55 }}>
+            <div className="featured-visual"><div className="project-concept"><span>FEATURED CAPSTONE</span><strong>{featuredProject.visualLabel}</strong><i>ROBOTICS · SENSING · INSPECTION</i></div></div>
+            <div className="featured-copy"><span className="eyebrow">FEATURED PROJECT · {featuredProject.type}</span><h3>{featuredProject.name}</h3><p>{featuredProject.summary}</p><div className="project-tags">{featuredProject.stack.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="text-link" onClick={() => setActiveProject(featuredProject)}>Explore featured project ↗</button></div>
+          </motion.article>
+          <div className="projects-grid">{projects.map((project, index) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (index % 2) * .07 }}><button className="project-image" type="button" onClick={() => setActiveProject(project)} aria-label={`View ${project.name} details`}>{project.image ? <img src={project.image} alt="" loading="lazy" /> : <div className="project-concept"><span>ENGINEERING NOTE</span><strong>{project.visualLabel}</strong><i>EMBEDDED · SENSING · CONTROL</i></div>}<span className="image-open">VIEW DETAILS ↗</span></button><div className="project-body"><div className="project-meta"><span>{project.number}</span><span>{project.type}</span></div><h3>{project.name}</h3><p>{project.summary}</p><div className="project-footer"><div className="project-tags">{project.stack.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div><button type="button" className="text-link" onClick={() => setActiveProject(project)}>Details ↗</button></div></div></motion.article>)}</div>
+          <div className="projects-gallery" id="gallery"><div className="gallery-heading"><div><span className="eyebrow">PROJECT GALLERY</span><h3>Builds & experiences</h3></div><p>Prototype photographs, demonstrations and event moments.</p></div><div className="gallery-grid">{gallery.map((item, index) => <motion.button type="button" className="gallery-item" key={item.image} onClick={() => setActiveImage(item)} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (index % 4) * .04 }}><img src={item.image} alt={item.title} loading="lazy" /><span><strong>{item.title}</strong><small>{item.caption}</small></span></motion.button>)}</div></div>
         </section>
 
         <section className="content-section journey-section" id="journey">
@@ -189,17 +179,12 @@ function App() {
           <div className="credential-layout"><div className="credential-list">{certificates.map((cert, index) => <button type="button" key={cert.title} className={activeCertificate === index ? "credential-item active" : "credential-item"} onClick={() => setActiveCertificate(index)}><span>0{index + 1}</span><div><strong>{cert.title}</strong><small>{cert.issuer} · {cert.date}</small></div><b>↗</b></button>)}</div><div className="credential-preview"><img src={certificates[activeCertificate].image} alt={certificates[activeCertificate].title} loading="lazy" /><div><strong>{certificates[activeCertificate].issuer}</strong><span>{certificates[activeCertificate].detail}</span><a href={certificates[activeCertificate].image} target="_blank" rel="noreferrer">View certificate ↗</a></div></div></div>
         </section>
 
-        <section className="content-section section-wrap" id="gallery">
-          <SectionHeading eyebrow="06 / WORK IN PICTURES" title="Builds & experiences" text="A visual record of prototypes, project demonstrations and events." />
-          <div className="gallery-grid">{gallery.map((item, index) => <button type="button" className="gallery-item" key={item.image} onClick={() => setActiveImage(item)}><img src={item.image} alt={item.title} loading="lazy" /><span><strong>{item.title}</strong><small>{item.caption}</small></span></button>)}</div>
-        </section>
-
         <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">07 / GET IN TOUCH</span><h2>Let’s build something<br /><span>that works in the real world.</span></h2><p>Interested in embedded software, firmware, IoT or robotics opportunities? I’d be glad to connect.</p></div><div className="contact-actions"><a className="button button-primary" href="mailto:nandivardhanreddy011@gmail.com">Email me ↗</a><a className="contact-line" href="tel:+919581829772">Phone <span>↗</span></a><a className="contact-line" href="mailto:nandivardhanreddy011@gmail.com">Email <span>↗</span></a><a className="contact-line" href="https://github.com/nandivardhan011" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a className="contact-line" href="https://www.linkedin.com/in/b-nandivardhan-reddy/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></div></div></section>
       </main>
 
       <footer className="site-footer"><div className="section-wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">N<span>.</span></span><span className="brand-name">NANDIVARDHAN <small>REDDY</small></span></a><span>Designed with curiosity. Built with engineering.</span><span>© {new Date().getFullYear()} B. Nandivardhan Reddy</span></div></footer>
 
-      <AnimatePresence>{activeProject && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveProject(null)}><motion.div className="project-modal" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18 }} onClick={event => event.stopPropagation()}><button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project details">×</button><span className="eyebrow">{activeProject.number} / {activeProject.type}</span><h2>{activeProject.name}</h2><p>{activeProject.details}</p><div className="modal-tags">{activeProject.stack.map(tag => <span key={tag}>{tag}</span>)}</div><a className="button button-primary" href={activeProject.link} target="_blank" rel="noreferrer">Explore repository ↗</a></motion.div></motion.div>}</AnimatePresence>
+      <AnimatePresence>{activeProject && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveProject(null)}><motion.div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18 }} onClick={event => event.stopPropagation()}><button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project details">×</button><span className="eyebrow">{activeProject.number} / {activeProject.type}</span><h2 id="project-modal-title">{activeProject.name}</h2><p>{activeProject.details}</p><div className="modal-tags">{activeProject.stack.map(tag => <span key={tag}>{tag}</span>)}</div><a className="button button-primary" href={activeProject.link} target="_blank" rel="noreferrer">Explore repository ↗</a></motion.div></motion.div>}</AnimatePresence>
       <AnimatePresence>{activeImage && <motion.div className="modal-backdrop image-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveImage(null)}><motion.div className="image-modal" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} onClick={event => event.stopPropagation()}><button className="modal-close" onClick={() => setActiveImage(null)} aria-label="Close image">×</button><img src={activeImage.image} alt={activeImage.title} /><div><strong>{activeImage.title}</strong><span>{activeImage.caption}</span></div></motion.div></motion.div>}</AnimatePresence>
     </div>
   );
