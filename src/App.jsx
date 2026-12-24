@@ -162,13 +162,12 @@ function App() {
         </section>
 
         <section className="content-section journey-section" id="journey">
-          <div className="section-wrap"><SectionHeading eyebrow="04 / JOURNEY" title="Education & milestones" text="A timeline of learning, projects and technical exposure." />
+          <div className="section-wrap"><SectionHeading eyebrow="04 / JOURNEY" title="Professional & academic journey" text="Experience, competitions, research and education." />
             <div className="timeline">
               <article className="timeline-item"><span className="timeline-date">2024 — 2027</span><div><h3>B.Tech · Electronics & Communication Engineering</h3><p>KL Deemed to be University · Specialization in Embedded Systems and IoT · CGPA 8.45</p></div></article>
               <article className="timeline-item"><span className="timeline-date">2026</span><div><h3>QNX-eHACK · National-level participation</h3><p>Participated in the QNX training and hackathon track, developing an emergency-braking system concept using QNX and Raspberry Pi.</p></div></article>
               <article className="timeline-item"><span className="timeline-date">2026</span><div><h3>MITRE eCTF 2026</h3><p>Participation in an embedded security competition.</p></div></article>
               <article className="timeline-item"><span className="timeline-date">2025</span><div><h3>SDG Innovation Challenge · TechnoSummit</h3><p>Presented an AI-enabled battery swapping hub concept at TechnoSummit 2025, Sathyabama Institute of Science and Technology.</p></div></article>
-              <article className="timeline-item"><span className="timeline-date">JAN — JUN 2024</span><div><h3>Junior Quality Inspector</h3><p>SMILE Electronics Limited · Bengaluru</p><p>PCB assembly inspection, visual quality checks, functional testing and defect/rework coordination.</p></div></article>
               <article className="timeline-item"><span className="timeline-date">2021 — 2024</span><div><h3>Diploma · Electronics & Communication Engineering</h3><p>Kuppam Engineering College</p></div></article>
             </div>
           </div>
